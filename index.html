@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stylus · Clearances Platform · Preview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme" />
+
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --surface: #ffffff;
+      --surface-2: #fafafa;
+      --border: #eaeaec;
+      --border-strong: #d4d4d8;
+      --ink: #18181b;
+      --ink-2: #52525b;
+      --ink-3: #a1a1aa;
+      --ink-4: #d4d4d8;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #0369a1;
+      --info-soft: #e0f2fe;
+      --shadow: 0 1px 2px rgba(24,24,27,0.04), 0 1px 3px rgba(24,24,27,0.04);
+      --shadow-lg: 0 4px 12px rgba(24,24,27,0.06), 0 1px 3px rgba(24,24,27,0.04);
+    }
+
+    html, body { background: var(--bg); }
+
+    .reveal {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
+
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { padding: 48px 64px; height: 100%; }
+    .reveal .progress { color: var(--primary); height: 2px; }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 { text-transform: none; margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+    .reveal h1 { font-size: 3.4rem; line-height: 1.05; font-weight: 600; }
+    .reveal h2 { font-size: 1.75rem; line-height: 1.2; }
+    .reveal p { font-size: 1rem; line-height: 1.55; color: var(--ink-2); margin: 0; }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Slide chrome: minimal label + number */
+    .label { position: absolute; top: 28px; left: 64px; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+    .pg { position: absolute; top: 28px; right: 64px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--ink-3); }
+    .caption { display: none; }
+    .intro { padding-top: 44px; padding-bottom: 18px; max-width: 860px; }
+    .intro.lifecycle { padding-top: 110px; padding-bottom: 14px; }
+    .intro h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--ink); }
+    .intro p { font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+    .intro.divider { padding-top: 110px; padding-bottom: 24px; max-width: 960px; }
+    .intro.divider h3 { font-size: 2.2rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 10px; line-height: 1.05; }
+    .intro.divider h3 .frame { color: var(--primary); font-weight: 500; }
+    .intro.divider p { font-size: 1rem; color: var(--ink-2); max-width: 720px; }
+
+    /* Phase rail + phase badge */
+    .phase-rail { position: absolute; top: 28px; left: 64px; right: 64px; display: grid; grid-template-columns: 2fr 3fr 3fr 1fr; gap: 10px; z-index: 4; }
+    .phase-seg { display: flex; flex-direction: column; gap: 6px; }
+    .phase-seg .seg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); font-weight: 500; }
+    .phase-seg .seg-bar { height: 2px; background: var(--ink-4); border-radius: 2px; }
+    .phase-seg.done .seg-label { color: var(--ink-3); }
+    .phase-seg.done .seg-bar { background: var(--primary); opacity: 0.3; }
+    .phase-seg.active .seg-label { color: var(--primary); }
+    .phase-seg.active .seg-bar { background: var(--primary); }
+    .phase-badge { position: absolute; top: 60px; left: 64px; z-index: 4; }
+    .phase-badge .num { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); font-weight: 600; }
+    .phase-badge .screen { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-top: 4px; letter-spacing: -0.01em; }
+
+    /* Roles slide */
+    .roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+    .role-card { border: 1px solid var(--border); border-radius: 10px; padding: 26px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px; min-height: 420px; }
+    .role-card.admin { border-color: var(--primary-soft); }
+    .role-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .role-head .role-n { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--primary); font-weight: 500; letter-spacing: 0.1em; }
+    .role-head .role-kind { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .guest-tag { display: inline-block; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; background: var(--warn-soft); color: var(--warn); padding: 2px 8px; border-radius: 20px; margin-left: 4px; font-weight: 600; vertical-align: middle; }
+    .role-who { font-size: 0.78rem; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+    .role-who b { color: var(--ink-2); font-weight: 500; }
+    .role-list { list-style: none !important; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .role-list li { font-size: 0.9rem; color: var(--ink); line-height: 1.4; padding-left: 18px; position: relative; }
+    .role-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+
+    /* Title */
+    .title-slide { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 900px; }
+    .title-slide .wordmark { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--primary); font-weight: 500; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .title-slide .wordmark::before { content: ""; width: 24px; height: 2px; background: var(--primary); }
+    .title-slide h1 { margin-bottom: 18px; }
+    .title-slide .subtitle { font-size: 1.2rem; color: var(--ink-2); max-width: 640px; line-height: 1.45; }
+    .title-slide .meta { margin-top: 40px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-3); letter-spacing: 0.06em; }
+
+    /* App shell mockup */
+    .app {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      height: 600px;
+      width: 100%;
+    }
+    .app.no-side { grid-template-columns: 1fr; }
+
+    .app-side {
+      background: var(--surface-2);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .app-side .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .app-side .brand .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--primary); position: relative; }
+    .app-side .brand .logo::after { content: ""; position: absolute; inset: 5px; border-radius: 2px; background: var(--surface); }
+    .app-side .brand .name { font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; color: var(--ink); }
+    .app-side .brand .tenant { font-size: 0.7rem; color: var(--ink-3); margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+    .app-side .nav-group { margin-top: 8px; }
+    .app-side .nav-group .h { font-size: 0.64rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); padding: 10px 10px 6px; font-weight: 500; }
+    .app-side .item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px; border-radius: 6px; font-size: 0.85rem; color: var(--ink-2); cursor: default;
+    }
+    .app-side .item.active { background: var(--primary-soft); color: var(--primary); font-weight: 500; }
+    .app-side .item .ic { width: 14px; height: 14px; border-radius: 3px; border: 1.4px solid currentColor; opacity: 0.7; flex-shrink: 0; }
+    .app-side .item.active .ic { opacity: 1; }
+    .app-side .item .ic.disc { border-radius: 50%; }
+    .app-side .item .ic.tri { border: 0; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 11px solid currentColor; opacity: 0.7; }
+    .app-side .item .count { margin-left: auto; font-size: 0.7rem; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; }
+
+    .app-main { display: flex; flex-direction: column; overflow: hidden; }
+    .app-top {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .crumb { display: flex; gap: 8px; align-items: center; font-size: 0.82rem; color: var(--ink-3); }
+    .crumb .here { color: var(--ink); font-weight: 500; }
+    .crumb .sep { color: var(--ink-4); }
+    .app-top .search {
+      margin-left: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 10px; font-size: 0.78rem; color: var(--ink-3); width: 220px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .app-top .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #a5b4fc, #4f46e5); color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .btn {
+      background: var(--primary); color: #fff; border: 0; border-radius: 6px;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      font-family: inherit;
+    }
+    .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn.sm { padding: 4px 10px; font-size: 0.76rem; }
+
+    .app-body { flex: 1; padding: 24px; overflow: hidden; background: var(--surface); }
+    .page-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    .page-h h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+    .page-h .sub { font-size: 0.82rem; color: var(--ink-3); }
+    .page-h .right { margin-left: auto; display: flex; gap: 8px; }
+
+    /* Project cards */
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .proj {
+      border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .proj .title { font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+    .proj .meta-row { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-3); }
+    .progress { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .progress .bar { height: 100%; background: var(--success); border-radius: 4px; }
+    .progress .bar.warn { background: var(--warn); }
+    .progress .bar.primary { background: var(--primary); }
+    .proj .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .avatars { display: flex; }
+    .avatars .a { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); margin-left: -6px; background: linear-gradient(135deg, #c7d2fe, #4f46e5); color: #fff; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .avatars .a:first-child { margin-left: 0; }
+    .avatars .a.g2 { background: linear-gradient(135deg, #fcd34d, #d97706); }
+    .avatars .a.g3 { background: linear-gradient(135deg, #a7f3d0, #059669); }
+    .avatars .a.g4 { background: linear-gradient(135deg, #fca5a5, #dc2626); }
+
+    /* Tag pills */
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em; }
+    .pill .d { width: 6px; height: 6px; border-radius: 50%; }
+    .pill.new { background: var(--info-soft); color: var(--info); }
+    .pill.new .d { background: var(--info); }
+    .pill.pending { background: var(--warn-soft); color: var(--warn); }
+    .pill.pending .d { background: var(--warn); }
+    .pill.cleared { background: var(--success-soft); color: var(--success); }
+    .pill.cleared .d { background: var(--success); }
+    .pill.rejected { background: var(--danger-soft); color: var(--danger); }
+    .pill.rejected .d { background: var(--danger); }
+    .pill.neutral { background: var(--border); color: var(--ink-2); }
+
+    /* Tables */
+    .tbl { width: 100%; font-size: 0.82rem; border-collapse: collapse; }
+    .tbl thead th {
+      text-align: left; font-weight: 500; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    }
+    .tbl tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: middle; }
+    .tbl tbody tr:hover td { background: var(--surface-2); }
+    .tbl tbody tr.active td { background: var(--primary-soft); }
+    .tbl .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .tbl .num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .tbl .muted { color: var(--ink-3); }
+
+    /* Toolbar */
+    .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 10px; font-size: 0.78rem; color: var(--ink-2); cursor: default;
+    }
+    .chip .k { color: var(--ink-3); }
+    .chip .v { color: var(--ink); font-weight: 500; }
+    .chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .chip .x { color: var(--ink-3); font-size: 0.72rem; margin-left: 2px; }
+    .view-tabs { display: flex; gap: 4px; margin-left: auto; }
+    .view-tab { padding: 4px 10px; font-size: 0.76rem; border-radius: 5px; color: var(--ink-3); cursor: default; }
+    .view-tab.active { background: var(--surface-2); color: var(--ink); font-weight: 500; }
+
+    /* Asset detail split */
+    .detail-split { display: grid; grid-template-columns: 1fr 360px; gap: 0; height: 100%; }
+    .detail-split > .list { padding: 20px; overflow: hidden; }
+    .detail-panel { border-left: 1px solid var(--border); padding: 20px; background: var(--surface-2); overflow-y: auto; }
+    .detail-panel h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .detail-panel .fn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-3); margin-bottom: 16px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .field .k { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+    .field .v { font-size: 0.86rem; color: var(--ink); }
+    .tabs { display: flex; gap: 4px; margin: 16px 0 12px; }
+    .tab { font-size: 0.8rem; padding: 5px 10px; border-radius: 5px; color: var(--ink-3); }
+    .tab.active { background: var(--surface); color: var(--ink); font-weight: 500; border: 1px solid var(--border); }
+    .thread { display: flex; flex-direction: column; gap: 14px; }
+    .msg { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+    .msg .av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #fcd34d, #d97706); color: #fff; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .msg .av.m2 { background: linear-gradient(135deg, #c7d2fe, #4f46e5); }
+    .msg .av.m3 { background: linear-gradient(135deg, #a7f3d0, #059669); }
+    .msg .hd { font-size: 0.78rem; }
+    .msg .hd b { font-weight: 600; color: var(--ink); }
+    .msg .hd .t { color: var(--ink-3); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; margin-left: 6px; }
+    .msg .body { font-size: 0.85rem; color: var(--ink); line-height: 1.5; margin-top: 3px; }
+    .msg .body .mention { color: var(--primary); font-weight: 500; }
+    .composer { margin-top: 14px; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; background: var(--surface); color: var(--ink-3); font-size: 0.82rem; }
+
+    /* Ingest preview */
+    .ingest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ingest-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); }
+    .ingest-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .file-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; background: var(--surface-2); }
+    .file-row .ic-file { width: 22px; height: 28px; border-radius: 3px; background: var(--primary-soft); border-left: 3px solid var(--primary); position: relative; flex-shrink: 0; }
+    .file-row .ic-file.sheet { background: var(--success-soft); border-left-color: var(--success); }
+    .file-row .meta { flex: 1; }
+    .file-row .name { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink); }
+    .file-row .size { font-size: 0.68rem; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+    .file-row .chk { color: var(--success); font-size: 1rem; }
+    .diff-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.85rem; }
+    .diff-row:last-child { border-bottom: 0; }
+    .diff-row .l { display: flex; align-items: center; gap: 10px; }
+    .diff-row .mark { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; }
+    .mark.add { background: var(--success-soft); color: var(--success); }
+    .mark.rm { background: var(--danger-soft); color: var(--danger); }
+    .mark.ch { background: var(--info-soft); color: var(--info); }
+    .mark.warn { background: var(--warn-soft); color: var(--warn); }
+    .diff-row .n { font-family: 'JetBrains Mono', monospace; color: var(--ink); font-weight: 500; }
+    .diff-row .d { color: var(--ink-3); font-size: 0.8rem; }
+
+    /* Dashboard cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); }
+    .kpi .k { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+    .kpi .v { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .kpi .t { font-size: 0.76rem; color: var(--ink-3); margin-top: 8px; }
+    .kpi .t .up { color: var(--success); font-weight: 500; }
+    .kpi .t .down { color: var(--danger); font-weight: 500; }
+
+    .chart-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); margin-top: 16px; }
+    .chart-card .h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .chart-card .h h4 { font-size: 0.92rem; font-weight: 600; }
+    .bars { display: flex; gap: 10px; align-items: flex-end; height: 140px; padding-top: 12px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bar-stack { width: 100%; border-radius: 4px 4px 0 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+    .bar-stack .bb { width: 100%; }
+    .bar-stack .bb.cleared { background: var(--success); }
+    .bar-stack .bb.pending { background: var(--warn); }
+    .bar-stack .bb.new { background: var(--primary); }
+    .bar-col .lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink-3); }
+
+    /* Licensor record */
+    .lic-head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .lic-head .logo-sq { width: 56px; height: 56px; border-radius: 10px; background: linear-gradient(135deg, #fbbf24, #d97706); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .lic-head .name { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; }
+    .lic-head .sub { font-size: 0.85rem; color: var(--ink-3); margin-top: 2px; }
+    .lic-head .right { margin-left: auto; display: flex; gap: 16px; }
+    .lic-head .stat { text-align: right; }
+    .lic-head .stat .k { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+    .lic-head .stat .v { font-size: 1.1rem; font-weight: 600; color: var(--ink); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+    /* Horizontal timeline (milestones-only slide) */
+    .tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; position: relative; }
+    .tl-line { position: absolute; top: 20px; left: 40px; right: 40px; height: 2px; background: var(--primary); opacity: 0.15; z-index: 0; }
+    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 46px 22px 24px; position: relative; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; min-height: 200px; z-index: 1; }
+    .tl-dot { position: absolute; top: 14px; left: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--primary); }
+    .tl-wk { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); font-weight: 600; }
+    .tl-card h4 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; color: var(--ink); }
+    .tl-card p { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
+
+    /* Scope + timeline */
+    .split-slide { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; height: calc(100% - 120px); align-items: start; padding-top: 60px; }
+    .scope-block h3 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+    .scope-block { margin-bottom: 24px; }
+    .scope-block ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .scope-block ul li { font-size: 0.88rem; color: var(--ink); padding-left: 18px; position: relative; line-height: 1.4; }
+    .scope-block ul li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    .scope-block.out ul li::before { background: var(--ink-4); }
+    .scope-block.out ul li { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-4); }
+
+    .milestones { display: flex; flex-direction: column; gap: 14px; }
+    .ms { display: grid; grid-template-columns: 80px 1fr; gap: 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    .ms .wk { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--primary); font-weight: 500; }
+    .ms .wk .num { display: block; font-size: 1.4rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin-top: 4px; font-family: 'Inter', sans-serif; }
+    .ms h4 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .ms p { font-size: 0.82rem; color: var(--ink-2); line-height: 1.4; }
+
+    /* Payment */
+    .pay-slide { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; height: 100%; }
+    .pay-total { }
+    .pay-total .lbl { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; font-weight: 500; }
+    .pay-total .amt { font-size: 6rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+    .pay-total .amt .cur { color: var(--ink-3); font-weight: 400; font-size: 3.5rem; vertical-align: top; }
+    .pay-total .note { font-size: 0.92rem; color: var(--ink-2); max-width: 420px; margin-top: 18px; line-height: 1.5; }
+
+    .pay-sched { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+    .pay-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); align-items: center; }
+    .pay-row:last-child { border-bottom: 0; }
+    .pay-row .m { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-3); font-weight: 500; }
+    .pay-row h5 { font-size: 0.92rem; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+    .pay-row .sub { font-size: 0.76rem; color: var(--ink-3); margin-top: 2px; }
+    .pay-row .amt { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .pay-sched .head { background: var(--surface-2); padding: 10px 20px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--border); font-weight: 500; }
+
+    /* Producer view */
+    .prod-note { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ink-3); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; margin-left: 12px; }
+    .prod-note .d { width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+
+    /* Subtle fragment style */
+    .reveal .slides section .fragment { transition: opacity 260ms ease; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 1. TITLE -->
+      <section>
+        <div class="pg">01 / 12</div>
+        <div class="title-slide">
+          <div class="wordmark">Stylus · Clearances Platform</div>
+          <h1>Product preview.</h1>
+          <p class="subtitle">A walkthrough of the collaborative platform we're building — producers, clearers, tracking, invoicing, and everything in between.</p>
+          <div class="meta">MAY → JULY 2026  ·  12 SLIDES  ·  ~10 MIN</div>
+        </div>
+      </section>
+
+      <!-- 2. ROLES -->
+      <section>
+        <div class="label">Who uses it</div>
+        <div class="pg">02 / 12</div>
+        <div class="intro">
+          <h3>Three roles per organization</h3>
+          <p>Producers come from the outside as guests scoped to specific projects. Clearers and admins are Stylus staff; each role sees a different slice of the platform.</p>
+        </div>
+        <div class="roles-grid">
+          <div class="role-card admin">
+            <div class="role-head"><span class="role-n">01</span><span class="role-kind">Organization admin</span></div>
+            <div class="role-who"><b>Margarita</b> · Stylus owner</div>
+            <ul class="role-list">
+              <li>Creates and configures projects</li>
+              <li>Invites clearers and producer guests</li>
+              <li>Manages the organization's licensor list</li>
+              <li>Configures status taxonomy and settings</li>
+              <li>Full access to every project</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-head"><span class="role-n">02</span><span class="role-kind">Clearer</span></div>
+            <div class="role-who"><b>Stylus staff</b> · internal user</div>
+            <ul class="role-list">
+              <li>Works the tracking table day-to-day</li>
+              <li>Reviews ingests, commits new cuts</li>
+              <li>Assigns status, licensor, and fee</li>
+              <li>Comments, @mentions, audit trail</li>
+              <li>Scoped to the projects they're on</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-head"><span class="role-n">03</span><span class="role-kind">Producer<span class="guest-tag">guest</span></span></div>
+            <div class="role-who"><b>External</b> · invited per project</div>
+            <ul class="role-list">
+              <li>Uploads EDLs and archival logs per cut</li>
+              <li>Edits archival log in-app (or XLSX)</li>
+              <li>Sees clearance status, read-only</li>
+              <li>Gets @mentioned when clearers need them</li>
+              <li>Persistent account across invites</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROJECTS -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg active"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 1 · Setup</div><div class="screen">Projects home</div></div>
+        <div class="pg">03 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Projects home</h3>
+          <p>One workspace per film or series. Producers and clearers only see the projects they've been explicitly added to.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand">
+              <div class="logo"></div>
+              <div class="name">Clearances</div>
+              <div class="tenant">stylus</div>
+            </div>
+            <div class="nav-group">
+              <div class="item active"><span class="ic"></span>Projects <span class="count">6</span></div>
+              <div class="item"><span class="ic disc"></span>Licensors <span class="count">48</span></div>
+              <div class="item"><span class="ic"></span>Invoices <span class="count">12</span></div>
+              <div class="item"><span class="ic disc"></span>People</div>
+              <div class="item"><span class="ic"></span>Settings</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span class="here">Projects</span></div>
+              <input class="search" placeholder="search  ⌘K" />
+              <button class="btn">New project</button>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>Projects</h3>
+                <span class="sub">6 active · 2 archived</span>
+                <div class="right">
+                  <div class="chip"><span class="k">Status</span><span class="v">Active</span><span class="x">×</span></div>
+                  <div class="chip"><span class="k">Sort</span><span class="v">Recent activity</span></div>
+                </div>
+              </div>
+              <div class="proj-grid">
+                <div class="proj">
+                  <div class="title">The Lee Documentary</div>
+                  <div class="meta-row"><span>217 assets · 84% cleared</span><span class="mono">CUT 4</span></div>
+                  <div class="progress"><div class="bar" style="width:84%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a">MS</div><div class="a g2">TR</div><div class="a g3">MB</div></div><span class="pill pending"><span class="d"></span>8 pending</span></div>
+                </div>
+                <div class="proj">
+                  <div class="title">Echo Park Series</div>
+                  <div class="meta-row"><span>142 assets · 52% cleared</span><span class="mono">CUT 2</span></div>
+                  <div class="progress"><div class="bar warn" style="width:52%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a g2">TR</div><div class="a g4">JK</div></div><span class="pill pending"><span class="d"></span>23 pending</span></div>
+                </div>
+                <div class="proj">
+                  <div class="title">Archival : Havana '67</div>
+                  <div class="meta-row"><span>89 assets · 12% cleared</span><span class="mono">CUT 1</span></div>
+                  <div class="progress"><div class="bar primary" style="width:12%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a g3">MB</div><div class="a">MS</div></div><span class="pill new"><span class="d"></span>ingest ready</span></div>
+                </div>
+                <div class="proj">
+                  <div class="title">NorthStar Pilot</div>
+                  <div class="meta-row"><span>56 assets · 96% cleared</span><span class="mono">CUT 3 · FINE</span></div>
+                  <div class="progress"><div class="bar" style="width:96%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a">MS</div></div><span class="pill cleared"><span class="d"></span>near final</span></div>
+                </div>
+                <div class="proj">
+                  <div class="title">The Blue Room</div>
+                  <div class="meta-row"><span>304 assets · 41% cleared</span><span class="mono">CUT 2</span></div>
+                  <div class="progress"><div class="bar warn" style="width:41%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a g4">JK</div><div class="a g2">TR</div><div class="a g3">MB</div><div class="a">MS</div></div><span class="pill pending"><span class="d"></span>31 pending</span></div>
+                </div>
+                <div class="proj">
+                  <div class="title">Motherland</div>
+                  <div class="meta-row"><span>178 assets · 73% cleared</span><span class="mono">CUT 3</span></div>
+                  <div class="progress"><div class="bar" style="width:73%"></div></div>
+                  <div class="foot"><div class="avatars"><div class="a g3">MB</div><div class="a g2">TR</div></div><span class="pill pending"><span class="d"></span>14 pending</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Projects.</b> One workspace per film or series. Each project has its own members, archival log, cuts, and tracking table.</div>
+      </section>
+
+      <!-- 3. ARCHIVAL LOG (Phase 1) -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg active"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 1 · Setup</div><div class="screen">Archival log</div></div>
+        <div class="pg">04 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Archival log</h3>
+          <p>Same schema as the current XLSX template, but edited live in-app with the same auto-computed filename rules. Still imports and exports XLSX for producers who prefer to work locally.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Overview</div>
+              <div class="item active"><span class="ic"></span>Archival Log <span class="count">231</span></div>
+              <div class="item"><span class="ic"></span>Tracking</div>
+              <div class="item"><span class="ic"></span>Cuts</div>
+              <div class="item"><span class="ic disc"></span>Licensors</div>
+              <div class="item"><span class="ic"></span>Invoices</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span class="here">Archival Log</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>Archival log</h3>
+                <span class="sub">231 rows · last edited 2h ago by Emma</span>
+                <div class="right"><button class="btn ghost sm">Import XLSX</button><button class="btn ghost sm">Export XLSX</button><button class="btn sm">+ Row</button></div>
+              </div>
+              <div class="toolbar">
+                <div class="chip"><span class="k">Project</span><span class="v">LEE</span></div>
+                <div class="chip"><span class="k">Type</span><span class="v">All</span></div>
+                <div class="chip"><span class="k">Source</span><span class="v">Any</span></div>
+                <div class="view-tabs"><div class="view-tab active">Grid</div><div class="view-tab">Gallery</div></div>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Asset ID</th><th>Type</th><th>Talent / Chapter</th><th>Source</th><th>Owner</th><th>Asset filename</th><th>Upload</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">V0014</td><td>Video</td><td>Foxy Brown</td><td>Getty</td><td>Getty Images</td><td class="mono muted">LEE_V0014_FoxyBrown_Getty</td><td><span class="pill cleared"><span class="d"></span>uploaded</span></td></tr>
+                  <tr><td class="mono">V0022</td><td>Video</td><td>Archive reel</td><td>AP</td><td>Associated Press</td><td class="mono muted">LEE_V0022_Archive_AP</td><td><span class="pill cleared"><span class="d"></span>uploaded</span></td></tr>
+                  <tr class="active"><td class="mono">V0031</td><td>Video</td><td>—</td><td>—</td><td>25thAnniversaryGala</td><td class="mono muted">LEE_V0031__25thGala</td><td><span class="pill pending"><span class="d"></span>pending</span></td></tr>
+                  <tr><td class="mono">I0008</td><td>Image</td><td>Press photo</td><td>Shutter</td><td>Shutterstock</td><td class="mono muted">LEE_I0008_Press_Shutter</td><td><span class="pill cleared"><span class="d"></span>uploaded</span></td></tr>
+                  <tr><td class="mono">V0042</td><td>Video</td><td>B-box intro</td><td>Shutter</td><td>Shutterstock</td><td class="mono muted">LEE_V0042_BBox_Shutter</td><td><span class="pill pending"><span class="d"></span>pending</span></td></tr>
+                  <tr><td class="mono">V0055</td><td>Video (no audio)</td><td>Concert footage</td><td>NBC</td><td>NBC Archives</td><td class="mono muted">LEE_V0055_Concert_NBC</td><td><span class="pill cleared"><span class="d"></span>uploaded</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Archival log.</b> Producers edit in-app with the same auto-computed filename rules as the XLSX template, or import/export XLSX for local work. One source of truth per project.</div>
+      </section>
+
+      <!-- 4. INGEST (Phase 2) -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 2 · New cut</div><div class="screen">Ingest with diff preview</div></div>
+        <div class="pg">05 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Ingest with diff preview</h3>
+          <p>Producer uploads create an ingest task that the system parses into a diff. The clearer reviews added, removed, changed, and unmatched assets before committing to the living table.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="item"><span class="ic"></span>Projects</div>
+            </div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Overview</div>
+              <div class="item"><span class="ic"></span>Archival Log</div>
+              <div class="item"><span class="ic"></span>Tracking</div>
+              <div class="item active"><span class="ic"></span>Cuts <span class="count">4</span></div>
+              <div class="item"><span class="ic disc"></span>Licensors</div>
+              <div class="item"><span class="ic"></span>Invoices</div>
+              <div class="item"><span class="ic"></span>Activity</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Projects</span><span class="sep">/</span><span>Lee Documentary</span><span class="sep">/</span><span class="here">Cuts · New ingest</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>New ingest · Cut 4</h3>
+                <span class="sub">Uploaded by <b>Emma Choi (producer)</b> · 4 min ago · awaiting review</span>
+                <div class="right"><button class="btn ghost sm">Reject</button><button class="btn sm">Commit to tracking</button></div>
+              </div>
+
+              <div class="ingest-grid">
+                <div class="ingest-card">
+                  <h4>Uploaded files</h4>
+                  <div class="file-row">
+                    <div class="ic-file"></div>
+                    <div class="meta">
+                      <div class="name">EDL_01_CUT4_230426.edl</div>
+                      <div class="size">14.2 KB · 412 events · CMX3600 · 29.97 fps</div>
+                    </div>
+                    <div class="chk">✓</div>
+                  </div>
+                  <div class="file-row">
+                    <div class="ic-file sheet"></div>
+                    <div class="meta">
+                      <div class="name">archival_log_v7.xlsx</div>
+                      <div class="size">86 KB · 231 rows · 4 new since v6</div>
+                    </div>
+                    <div class="chk">✓</div>
+                  </div>
+                  <p style="margin-top:16px;font-size:0.8rem;color:var(--ink-3);line-height:1.5;">Or use the <b style="color:var(--ink)">in-app archival log</b> — the producer can edit directly instead of uploading XLSX.</p>
+                </div>
+
+                <div class="ingest-card">
+                  <h4>Diff preview vs. Cut 3</h4>
+                  <div class="diff-row"><div class="l"><div class="mark add">+14</div><div class="n">new assets</div></div><div class="d">will be added with status <b>NEW</b></div></div>
+                  <div class="diff-row"><div class="l"><div class="mark rm">−3</div><div class="n">removed assets</div></div><div class="d">no longer in EDL — flagged</div></div>
+                  <div class="diff-row"><div class="l"><div class="mark ch">Δ42</div><div class="n">timecode changes</div></div><div class="d">fees and status preserved</div></div>
+                  <div class="diff-row"><div class="l"><div class="mark warn">!2</div><div class="n">unmatched filenames</div></div><div class="d">not in archival log — needs producer</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Ingest.</b> Producer uploads an EDL and archival log; system generates a diff; clearer reviews errors before committing to the living table. A frozen snapshot of the previous cut is preserved automatically.</div>
+      </section>
+
+      <!-- 5. TRACKING TABLE -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 2 · New cut</div><div class="screen">Living tracking table</div></div>
+        <div class="pg">06 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Living tracking table</h3>
+          <p>One table per project, always current — no more "which XLSX is the latest?". Spreadsheet-grade editing with filters, saved views, and status pills for every stage of a clearance.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Overview</div>
+              <div class="item"><span class="ic"></span>Archival Log</div>
+              <div class="item active"><span class="ic"></span>Tracking <span class="count">217</span></div>
+              <div class="item"><span class="ic"></span>Cuts</div>
+              <div class="item"><span class="ic disc"></span>Licensors</div>
+              <div class="item"><span class="ic"></span>Invoices</div>
+              <div class="item"><span class="ic"></span>Activity</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span class="here">Tracking</span></div>
+              <input class="search" placeholder="search assets  ⌘K" />
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>Tracking <span style="color:var(--ink-3);font-weight:500;font-size:0.92rem;margin-left:6px;">Cut 4 · 217 assets</span></h3>
+                <div class="right"><button class="btn ghost sm">Export XLSX</button></div>
+              </div>
+              <div class="toolbar">
+                <div class="chip active"><span class="v">My assets</span><span class="x">×</span></div>
+                <div class="chip"><span class="k">Status</span><span class="v">Pending · Negotiating</span></div>
+                <div class="chip"><span class="k">Licensor</span><span class="v">Any</span></div>
+                <div class="chip"><span class="k">Cut</span><span class="v">4 (latest)</span></div>
+                <div class="view-tabs"><div class="view-tab">All</div><div class="view-tab active">Mine</div><div class="view-tab">Unassigned</div><div class="view-tab">Cleared</div></div>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Asset</th><th>Status</th><th>Licensor</th><th>Assignee</th><th>Timecode</th><th class="num">Fee</th><th>Comments</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">LEE_V0014_FoxyBrown_Getty</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td>Getty Images</td><td>Maria</td><td class="mono muted">01:14:22 – 01:14:28</td><td class="num">$1,200.00</td><td class="muted">3</td></tr>
+                  <tr class="active"><td class="mono">LEE_V0022_Archive_AP</td><td><span class="pill pending"><span class="d"></span>negotiating</span></td><td>Associated Press</td><td>Maria</td><td class="mono muted">01:22:04 – 01:22:41</td><td class="num">$3,400.00</td><td class="muted">7</td></tr>
+                  <tr><td class="mono">LEE_V0031__25thGala</td><td><span class="pill new"><span class="d"></span>new</span></td><td class="muted">—</td><td class="muted">unassigned</td><td class="mono muted">00:42:10 – 00:42:22</td><td class="num muted">—</td><td class="muted">0</td></tr>
+                  <tr><td class="mono">LEE_I0008_Press_Shutter</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td>Shutterstock</td><td>Tom</td><td class="mono muted">static · 3.2s</td><td class="num">$180.00</td><td class="muted">2</td></tr>
+                  <tr><td class="mono">LEE_V0042_BBox_Shutter</td><td><span class="pill pending"><span class="d"></span>contacted</span></td><td>Shutterstock</td><td>Maria</td><td class="mono muted">00:58:33 – 00:58:51</td><td class="num">$800.00</td><td class="muted">4</td></tr>
+                  <tr><td class="mono">LEE_V0055_Concert_NBC</td><td><span class="pill pending"><span class="d"></span>contacted</span></td><td>NBC Archives</td><td>Tom</td><td class="mono muted">01:31:17 – 01:31:48</td><td class="num">$2,200.00</td><td class="muted">5</td></tr>
+                  <tr><td class="mono">LEE_V0061_Interview_own</td><td><span class="pill cleared"><span class="d"></span>not needed</span></td><td class="muted">(owned)</td><td>Maria</td><td class="mono muted">02:04:12 – 02:05:40</td><td class="num">$0.00</td><td class="muted">1</td></tr>
+                  <tr><td class="mono">LEE_I0044_Poster_BFI</td><td><span class="pill rejected"><span class="d"></span>rejected</span></td><td>BFI</td><td>Tom</td><td class="mono muted">static · 1.8s</td><td class="num muted">—</td><td class="muted">6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Tracking table.</b> Spreadsheet-grade editing with filters, text search, and saved views. One living table per project; no more "which xlsx is the latest?"</div>
+      </section>
+
+      <!-- 6. ASSET DETAIL + COMMENTS -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 2 · New cut</div><div class="screen">Asset detail + thread</div></div>
+        <div class="pg">07 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Asset detail + thread</h3>
+          <p>Click any asset to open its detail panel. Status, licensor, fee, and a threaded comment history with @mentions all live on the asset itself — not in someone's inbox.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Overview</div>
+              <div class="item"><span class="ic"></span>Archival Log</div>
+              <div class="item active"><span class="ic"></span>Tracking</div>
+              <div class="item"><span class="ic"></span>Cuts</div>
+              <div class="item"><span class="ic disc"></span>Licensors</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span>Tracking</span><span class="sep">/</span><span class="here">LEE_V0022_Archive_AP</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="detail-split">
+              <div class="list">
+                <table class="tbl">
+                  <thead><tr><th>Asset</th><th>Status</th><th class="num">Fee</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">LEE_V0014_FoxyBrown_Getty</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="num">$1,200</td></tr>
+                    <tr class="active"><td class="mono">LEE_V0022_Archive_AP</td><td><span class="pill pending"><span class="d"></span>negotiating</span></td><td class="num">$3,400</td></tr>
+                    <tr><td class="mono">LEE_V0031__25thGala</td><td><span class="pill new"><span class="d"></span>new</span></td><td class="num muted">—</td></tr>
+                    <tr><td class="mono">LEE_I0008_Press_Shutter</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="num">$180</td></tr>
+                    <tr><td class="mono">LEE_V0042_BBox_Shutter</td><td><span class="pill pending"><span class="d"></span>contacted</span></td><td class="num">$800</td></tr>
+                    <tr><td class="mono">LEE_V0055_Concert_NBC</td><td><span class="pill pending"><span class="d"></span>contacted</span></td><td class="num">$2,200</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <aside class="detail-panel">
+                <h4>Archive reel · AP footage</h4>
+                <div class="fn">LEE_V0022_Archive_AP</div>
+                <div class="fields">
+                  <div class="field"><div class="k">Status</div><div class="v"><span class="pill pending"><span class="d"></span>negotiating</span></div></div>
+                  <div class="field"><div class="k">Assignee</div><div class="v">Maria Santos</div></div>
+                  <div class="field"><div class="k">Licensor</div><div class="v">Associated Press</div></div>
+                  <div class="field"><div class="k">Fee</div><div class="v">$3,400.00 USD</div></div>
+                  <div class="field"><div class="k">First seen</div><div class="v">Cut 2</div></div>
+                  <div class="field"><div class="k">Timecode</div><div class="v mono" style="font-size:0.8rem;">01:22:04 – 01:22:41</div></div>
+                </div>
+                <div class="tabs"><div class="tab active">Comments · 7</div><div class="tab">Activity</div><div class="tab">Files · 2</div></div>
+                <div class="thread">
+                  <div class="msg">
+                    <div class="av">MS</div>
+                    <div>
+                      <div class="hd"><b>Maria Santos</b><span class="t">2h ago</span></div>
+                      <div class="body">AP came back at $3,400 for the full 37s. That's down from $5,000. <span class="mention">@margarita</span> OK to close?</div>
+                    </div>
+                  </div>
+                  <div class="msg">
+                    <div class="av m2">TR</div>
+                    <div>
+                      <div class="hd"><b>Tom Reeves</b><span class="t">1h ago</span></div>
+                      <div class="body">We used this same clip on Motherland for $2,800 last year. Might be worth referencing in reply.</div>
+                    </div>
+                  </div>
+                  <div class="msg">
+                    <div class="av m3">MB</div>
+                    <div>
+                      <div class="hd"><b>Margarita (producer)</b><span class="t">20m ago</span></div>
+                      <div class="body">Yes, go ahead. Thanks <span class="mention">@maria</span>.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="composer">Write a comment · use @ to mention</div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Asset detail.</b> Each asset has its own thread. Comments, activity, and attached files live with the clearance — not in someone's inbox.</div>
+      </section>
+
+      <!-- 7. LICENSORS -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg done"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 3 · Outputs</div><div class="screen">Licensor record</div></div>
+        <div class="pg">08 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Licensor record</h3>
+          <p>Licensors are organization-wide records, not per-project. Every clearance Stylus does adds to the licensor's history, contacts, and fee totals — a proprietary database that grows with the business.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="item"><span class="ic"></span>Projects</div>
+              <div class="item active"><span class="ic disc"></span>Licensors</div>
+              <div class="item"><span class="ic"></span>Invoices</div>
+              <div class="item"><span class="ic"></span>People</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Licensors</span><span class="sep">/</span><span class="here">Getty Images</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="lic-head">
+                <div class="logo-sq">G</div>
+                <div>
+                  <div class="name">Getty Images</div>
+                  <div class="sub">licensing@gettyimages.com · +1 206 925 5000 · Seattle, WA</div>
+                </div>
+                <div class="right">
+                  <div class="stat"><div class="k">Assets (all time)</div><div class="v">47</div></div>
+                  <div class="stat"><div class="k">Pending fees</div><div class="v">$4,600</div></div>
+                  <div class="stat"><div class="k">Paid YTD</div><div class="v">$18,240</div></div>
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <div class="chip"><span class="k">Project</span><span class="v">All</span></div>
+                <div class="chip"><span class="k">Status</span><span class="v">Any</span></div>
+                <div class="view-tabs"><div class="view-tab active">Assets</div><div class="view-tab">Invoices</div><div class="view-tab">Contacts</div><div class="view-tab">Notes</div></div>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Asset</th><th>Project</th><th>Status</th><th>Last activity</th><th class="num">Fee</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">LEE_V0014_FoxyBrown_Getty</td><td>Lee Documentary</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="muted">2d ago</td><td class="num">$1,200</td></tr>
+                  <tr><td class="mono">EP_V0007_Street_Getty</td><td>Echo Park</td><td><span class="pill pending"><span class="d"></span>negotiating</span></td><td class="muted">4h ago</td><td class="num">$2,800</td></tr>
+                  <tr><td class="mono">BLU_I0022_Portrait_Getty</td><td>Blue Room</td><td><span class="pill pending"><span class="d"></span>contacted</span></td><td class="muted">1d ago</td><td class="num">$600</td></tr>
+                  <tr><td class="mono">MTH_V0012_Crowd_Getty</td><td>Motherland</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="muted">3w ago</td><td class="num">$1,400</td></tr>
+                  <tr><td class="mono">HAV_I0003_Arch_Getty</td><td>Havana '67</td><td><span class="pill new"><span class="d"></span>new</span></td><td class="muted">just now</td><td class="num muted">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Licensors.</b> First-class records shared across every project in the tenant. Fees, contacts, and history accumulate — Stylus builds its own licensor database over time.</div>
+      </section>
+
+      <!-- 8. INVOICING -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg done"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 3 · Outputs</div><div class="screen">Invoicing</div></div>
+        <div class="pg">09 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Invoicing</h3>
+          <p>Per-licensor fee aggregation with paid, invoiced, and not-yet-invoiced states, plus received and paid dates. Exports as the familiar Archival Invoices tab so downstream workflows don't break.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Overview</div>
+              <div class="item"><span class="ic"></span>Tracking</div>
+              <div class="item"><span class="ic disc"></span>Licensors</div>
+              <div class="item active"><span class="ic"></span>Invoices <span class="count">12</span></div>
+              <div class="item"><span class="ic"></span>Activity</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span class="here">Invoices</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>Invoices <span style="color:var(--ink-3);font-weight:500;font-size:0.92rem;margin-left:6px;">by licensor · cut 4</span></h3>
+                <div class="right"><button class="btn ghost sm">Export XLSX (legacy tab)</button></div>
+              </div>
+              <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+                <div class="kpi"><div class="k">Total committed</div><div class="v">$41,820</div><div class="t">across 12 licensors</div></div>
+                <div class="kpi"><div class="k">Paid</div><div class="v" style="color:var(--success);">$28,140</div><div class="t">67% · 8 licensors</div></div>
+                <div class="kpi"><div class="k">Invoiced · pending</div><div class="v" style="color:var(--warn);">$9,080</div><div class="t">3 licensors</div></div>
+                <div class="kpi"><div class="k">Not yet invoiced</div><div class="v" style="color:var(--ink-3);">$4,600</div><div class="t">1 licensor</div></div>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Licensor</th><th>Assets</th><th>Status</th><th>Invoice</th><th>Received</th><th>Paid</th><th class="num">Amount</th></tr></thead>
+                <tbody>
+                  <tr><td>Getty Images</td><td>12</td><td><span class="pill pending"><span class="d"></span>invoiced</span></td><td class="mono muted">INV-2026-014</td><td class="muted">14 Jun</td><td class="muted">—</td><td class="num">$8,400</td></tr>
+                  <tr><td>Associated Press</td><td>6</td><td><span class="pill cleared"><span class="d"></span>paid</span></td><td class="mono muted">INV-AP-88</td><td class="muted">22 May</td><td class="muted">5 Jun</td><td class="num">$12,200</td></tr>
+                  <tr><td>Shutterstock</td><td>9</td><td><span class="pill cleared"><span class="d"></span>paid</span></td><td class="mono muted">INV-SS-221</td><td class="muted">2 Jun</td><td class="muted">18 Jun</td><td class="num">$3,200</td></tr>
+                  <tr><td>NBC Archives</td><td>4</td><td><span class="pill pending"><span class="d"></span>invoiced</span></td><td class="mono muted">INV-2026-029</td><td class="muted">28 Jun</td><td class="muted">—</td><td class="num">$680</td></tr>
+                  <tr><td>BFI</td><td>2</td><td><span class="pill new"><span class="d"></span>not invoiced</span></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="num">$4,600</td></tr>
+                  <tr><td>Criterion</td><td>3</td><td><span class="pill cleared"><span class="d"></span>paid</span></td><td class="mono muted">INV-CR-14</td><td class="muted">12 Jun</td><td class="muted">19 Jun</td><td class="num">$12,740</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Invoicing.</b> Per-licensor aggregates with paid/unpaid state, invoice PDF attachment, and received/paid dates. Exports to the legacy "Archival Invoices" XLSX tab.</div>
+      </section>
+
+      <!-- 9. DASHBOARD -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg done"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 3 · Outputs</div><div class="screen">Project dashboard</div></div>
+        <div class="pg">10 / 12</div>
+        <div class="intro lifecycle">
+          <h3>Project dashboard</h3>
+          <p>Per-project health at a glance: counts, fees, and status breakdown across cuts. Enough to answer "how are we doing?" without having to pull a tracking report.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">The Lee Documentary</div>
+              <div class="item active"><span class="ic"></span>Overview</div>
+              <div class="item"><span class="ic"></span>Archival Log</div>
+              <div class="item"><span class="ic"></span>Tracking</div>
+              <div class="item"><span class="ic"></span>Cuts</div>
+              <div class="item"><span class="ic"></span>Invoices</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span class="here">Overview</span></div>
+              <div class="avatar">MS</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>The Lee Documentary</h3>
+                <span class="sub">Cut 4 · updated 4m ago</span>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi"><div class="k">Assets tracked</div><div class="v">217</div><div class="t"><span class="up">+14</span> since cut 3</div></div>
+                <div class="kpi"><div class="k">Cleared</div><div class="v">182</div><div class="t">84% of total</div></div>
+                <div class="kpi"><div class="k">Pending</div><div class="v">27</div><div class="t">8 need attention</div></div>
+                <div class="kpi"><div class="k">Total fees</div><div class="v">$41,820</div><div class="t">$28,140 paid</div></div>
+              </div>
+              <div class="chart-card">
+                <div class="h"><h4>Status by cut</h4><span style="font-size:0.76rem;color:var(--ink-3);">cleared · pending · new</span></div>
+                <div class="bars">
+                  <div class="bar-col"><div class="bar-stack" style="height:80px;"><div class="bb cleared" style="height:48px;"></div><div class="bb pending" style="height:18px;"></div><div class="bb new" style="height:14px;"></div></div><div class="lbl">CUT 1</div></div>
+                  <div class="bar-col"><div class="bar-stack" style="height:96px;"><div class="bb cleared" style="height:62px;"></div><div class="bb pending" style="height:22px;"></div><div class="bb new" style="height:12px;"></div></div><div class="lbl">CUT 2</div></div>
+                  <div class="bar-col"><div class="bar-stack" style="height:112px;"><div class="bb cleared" style="height:82px;"></div><div class="bb pending" style="height:22px;"></div><div class="bb new" style="height:8px;"></div></div><div class="lbl">CUT 3</div></div>
+                  <div class="bar-col"><div class="bar-stack" style="height:128px;"><div class="bb cleared" style="height:98px;"></div><div class="bb pending" style="height:18px;"></div><div class="bb new" style="height:12px;"></div></div><div class="lbl">CUT 4</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Dashboard.</b> At-a-glance health per project — cleared vs. pending, total fees, progression across cuts.</div>
+      </section>
+
+      <!-- 10. PRODUCER VIEW -->
+      <section>
+        <div class="phase-rail">
+          <div class="phase-seg done"><div class="seg-label">01 · Setup</div><div class="seg-bar"></div></div>
+          <div class="phase-seg done"><div class="seg-label">02 · New cut</div><div class="seg-bar"></div></div>
+          <div class="phase-seg done"><div class="seg-label">03 · Outputs</div><div class="seg-bar"></div></div>
+          <div class="phase-seg active"><div class="seg-label">04 · Outside in</div><div class="seg-bar"></div></div>
+        </div>
+        <div class="phase-badge"><div class="num">Phase 4 · Outside in</div><div class="screen">Producer view</div></div>
+        <div class="pg">11 / 12</div>
+        <div class="intro lifecycle divider">
+          <h3>Meanwhile, <span class="frame">the producer has been watching</span> the whole time.</h3>
+          <p>Throughout everything we just saw, invited producers see a simplified, read-only view of the same project — status and timecodes only, no fees, no licensor identity, no internal clearer comments.</p>
+        </div>
+        <div class="app">
+          <aside class="app-side">
+            <div class="brand"><div class="logo"></div><div class="name">Clearances</div><div class="tenant">stylus</div></div>
+            <div class="nav-group">
+              <div class="h">Logged in as producer</div>
+              <div class="item"><span class="ic"></span>The Lee Documentary</div>
+            </div>
+            <div class="nav-group">
+              <div class="h">Lee Documentary</div>
+              <div class="item"><span class="ic"></span>Archival Log</div>
+              <div class="item active"><span class="ic"></span>Tracking (view)</div>
+              <div class="item"><span class="ic"></span>Cuts</div>
+            </div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <div class="crumb"><span>Lee Documentary</span><span class="sep">/</span><span class="here">Tracking</span></div>
+              <div class="prod-note"><span class="d"></span>Producer view · read-only · fees hidden</div>
+              <div class="avatar" style="background:linear-gradient(135deg,#a7f3d0,#059669);">MB</div>
+            </div>
+            <div class="app-body">
+              <div class="page-h">
+                <h3>Clearance status <span style="color:var(--ink-3);font-weight:500;font-size:0.92rem;margin-left:6px;">Cut 4 · 217 assets</span></h3>
+              </div>
+              <div class="toolbar">
+                <div class="chip"><span class="k">Status</span><span class="v">All</span></div>
+                <div class="chip"><span class="k">Cut</span><span class="v">4 (latest)</span></div>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Asset</th><th>Status</th><th>Timecode</th><th>Last update</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">LEE_V0014_FoxyBrown_Getty</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="mono muted">01:14:22 – 01:14:28</td><td class="muted">2d ago</td></tr>
+                  <tr><td class="mono">LEE_V0022_Archive_AP</td><td><span class="pill pending"><span class="d"></span>in progress</span></td><td class="mono muted">01:22:04 – 01:22:41</td><td class="muted">2h ago</td></tr>
+                  <tr><td class="mono">LEE_V0031__25thGala</td><td><span class="pill new"><span class="d"></span>new</span></td><td class="mono muted">00:42:10 – 00:42:22</td><td class="muted">just now</td></tr>
+                  <tr><td class="mono">LEE_I0008_Press_Shutter</td><td><span class="pill cleared"><span class="d"></span>cleared</span></td><td class="mono muted">static · 3.2s</td><td class="muted">1d ago</td></tr>
+                  <tr><td class="mono">LEE_V0042_BBox_Shutter</td><td><span class="pill pending"><span class="d"></span>in progress</span></td><td class="mono muted">00:58:33 – 00:58:51</td><td class="muted">4h ago</td></tr>
+                  <tr><td class="mono">LEE_V0055_Concert_NBC</td><td><span class="pill pending"><span class="d"></span>in progress</span></td><td class="mono muted">01:31:17 – 01:31:48</td><td class="muted">6h ago</td></tr>
+                  <tr><td class="mono">LEE_I0044_Poster_BFI</td><td><span class="pill rejected"><span class="d"></span>blocked</span></td><td class="mono muted">static · 1.8s</td><td class="muted">1d ago</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="caption"><b>Producer view.</b> Simplified read-only surface: status and timecodes only, no fees, no licensor identity, no internal comments. Producers always know where things stand without extra work for clearers.</div>
+      </section>
+
+      <!-- 11. TIMELINE -->
+      <section>
+        <div class="label">Timeline</div>
+        <div class="pg">12 / 12</div>
+        <div style="padding-top:50px;">
+          <h2>Four milestones, one delivery.</h2>
+          <p style="margin-top:10px;max-width:720px;color:var(--ink-2);">Single phase, ~12 weeks end-to-end. Each milestone ships incrementally on staging, with UAT and production Go-Live at week 12.</p>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-line"></div>
+          <div class="tl-card">
+            <div class="tl-dot"></div>
+            <div class="tl-wk">Week 03</div>
+            <h4>M1 · Foundation</h4>
+            <p>Auth, multi-tenancy, projects, invites live on staging.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-dot"></div>
+            <div class="tl-wk">Week 06</div>
+            <h4>M2 · Workflow</h4>
+            <p>EDL + archival ingest, living tracking table, cut snapshots, XLSX export.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-dot"></div>
+            <div class="tl-wk">Week 09</div>
+            <h4>M3 · Collaboration</h4>
+            <p>Comments, audit, notifications, producer view, licensor records, invoicing, dashboard.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-dot"></div>
+            <div class="tl-wk">Week 12</div>
+            <h4>M4 · Go-Live</h4>
+            <p>Polish, UAT with Margarita, production deployment, handover.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      controls: false,
+      progress: true,
+      slideNumber: false,
+      transition: 'fade',
+      backgroundTransition: 'fade',
+      center: false,
+      width: 1440,
+      height: 900,
+      margin: 0.02,
+      minScale: 0.2,
+      maxScale: 2.0,
+    });
+  </script>
+</body>
+</html>
